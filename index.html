@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Campo de Girasoles</title>
+  <style>
+    /* Fondo y cuerpo */
+    body, html {
+      margin: 0; padding: 0;
+      height: 100%;
+      background: linear-gradient(to top, #4caf50 0%, #87CEEB 70%);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Mensaje arriba */
+    h1 {
+      color: #fff;
+      text-align: center;
+      padding: 20px 10px;
+      font-weight: 700;
+      font-size: 1.8rem;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+      user-select: none;
+    }
+
+    /* Contenedor campo */
+    .campo {
+      position: relative;
+      width: 100%;
+      height: calc(100% - 80px);
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 25px;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+
+    /* Girasol individual */
+    .girasol {
+      position: relative;
+      width: 100px;
+      height: 200px;
+      cursor: pointer;
+      animation: balanceo 4s ease-in-out infinite;
+      transform-origin: bottom center;
+      transition: transform 0.3s;
+    }
+
+    .girasol:hover {
+      transform: scale(1.1) rotate(5deg);
+      z-index: 10;
+    }
+
+    /* Tallo */
+    .tallo {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 8px;
+      height: 110px;
+      background: linear-gradient(to top, #1b5e20, #4caf50);
+      border-radius: 4px;
+      transform: translateX(-50%);
+      box-shadow: inset 0 3px 8px rgba(255,255,255,0.3);
+      z-index: 1;
+    }
+
+    /* Hoja */
+    .hoja {
+      position: absolute;
+      bottom: 60px;
+      left: 50%;
+      width: 40px;
+      height: 30px;
+      background: linear-gradient(135deg, #66bb6a, #2e7d32);
+      border-radius: 50% 50% 50% 50% / 70% 70% 30% 30%;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      transform-origin: left bottom;
+      animation: hoja-mov 4s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    /* Hoja derecha */
+    .hoja.derecha {
+      left: auto;
+      right: 50%;
+      border-radius: 50% 50% 50% 50% / 30% 30% 70% 70%;
+      animation-delay: 2s;
+      transform-origin: right bottom;
+    }
+
+    /* Flor con pétalos */
+    .flor {
+      position: absolute;
+      bottom: 110px;
+      left: 50%;
+      width: 100px;
+      height: 100px;
+      transform: translateX(-50%);
+      z-index: 5;
+      filter: drop-shadow(0 2px 1px rgba(0,0,0,0.15));
+      pointer-events: none; /* No interfiere con click */
+    }
+
+    /* Centro de la flor */
+    .centro {
+      position: absolute;
+      top: 55%;
+      left: 59%;
+      width: 40px;
+      height: 40px;
+      background: radial-gradient(circle at center, #5d4037 50%, #3e2723 100%);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      box-shadow: inset 0 2px 5px rgba(255,255,255,0.2);
+      z-index: 10;
+    }
+
+    /* Pétalo individual */
+    .petalo {
+      position: absolute;
+      width: 20px;
+      height: 50px;
+      background: radial-gradient(circle at center, #ffec49 60%, #fbbf24 100%);
+      border-radius: 50% 50% 20% 20% / 100% 100% 30% 30%;
+      box-shadow: 0 0 5px rgba(251,191,36,0.7);
+      top: 5px;
+      left: 50%;
+      transform-origin: bottom center;
+      filter: drop-shadow(0 1px 0 rgba(0,0,0,0.1));
+      transition: background 0.3s;
+    }
+
+    /* Animaciones */
+
+    @keyframes balanceo {
+      0%, 100% {
+        transform: rotate(-2deg);
+      }
+      50% {
+        transform: rotate(2deg);
+      }
+    }
+
+    @keyframes hoja-mov {
+      0%, 100% {
+        transform: rotate(0deg);
+      }
+      50% {
+        transform: rotate(10deg);
+      }
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      justify-content: center;
+      align-items: center;
+      z-index: 10000;
+    }
+
+    .modal-content {
+      background: #fff8d6;
+      border-radius: 12px;
+      max-width: 420px;
+      width: 90%;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+      position: relative;
+    }
+
+    .modal-content img {
+      max-width: 100%;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+
+    .close {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      font-size: 24px;
+      font-weight: bold;
+      color: #b71c1c;
+      cursor: pointer;
+      user-select: none;
+      transition: color 0.3s;
+    }
+
+    .close:hover {
+      color: #f44336;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🌻 Tu sonrisa es más bella que un campo de girasoles 💛 😊</h1>
+  <h1>🌻 Tu jardin de girasoles                            💛</h1>
+  <div class="campo" id="campo"></div>
+
+  <!-- Modal -->
+  <div class="modal" id="modal">
+    <div class="modal-content">
+      <span class="close" onclick="cerrarModal()">✖</span>
+      <img id="modalImg" src="" alt="Imagen personalizada" />
+      <p id="modalMsg"></p>
+    </div>
+  </div>
+
+  <script>
+    const mensajes = [
+      {
+    mensaje: "🩺 Eres la medicina que cura todos mis días malos.",
+    imagen: "mi_foto1.jpg"
+  },
+  {
+    mensaje: "💉 Te juro que tu sonrisa tiene más efecto que cualquier anestesia.",
+    imagen: "mi_foto2.jpg"
+  },
+  {
+    mensaje: "🧠 Inteligente, hermosa y mía. ¿Cómo tuve tanta suerte?",
+    imagen: "mi_foto3.jpg"
+  },
+  {
+    mensaje: "Cada vez que usas la bata, me enamoro un poco más.☀️",
+    imagen: "mi_foto4.jpg"
+  },
+  {
+    mensaje: "🚑 Salvas vidas… y la mía la hiciste mejor desde que llegaste.",
+    imagen: "mi_foto5.jpg"
+  },
+  {
+    mensaje: "❤️La micha y yo te amamos mucho ❤️",
+    imagen: "mi_foto6.jpg"
+  },
+  {
+    mensaje: "💊 Contigo, todos los días son receta de amor.",
+    imagen: "mi_foto7.jpg"
+  },
+  {
+    mensaje: "🌙 Aunque estés en la Universidad , mi corazón siempre está contigo.",
+    imagen: "mi_foto8.jpg"
+  },
+  {
+    mensaje: "Eres la única doctora que no quiero que me dé el alta jamás. ☀️",
+    imagen: "mi_foto9.jpg"
+  },
+  {
+    mensaje: "🩺 No sé qué especialidad tienes, pero eres experta en mi corazón.",
+    imagen: "mi_foto10.jpg"
+  },
+  {
+    mensaje: "📋 Tu mirada tiene mejor diagnóstico que cualquier examen médico",
+    imagen: "mi_foto11.jpg"
+  },
+  {
+    mensaje: "👩‍⚕️ Tu vocación me inspira, tu amor me completa.",
+    imagen: "mi_foto12.jpg"
+  },
+  {
+    mensaje: "🔬 Cada parte de ti es ciencia y magia a la vez.",
+    imagen: "mi_foto13.jpg"
+  },
+  {
+    mensaje: "🧬 El mejor estudio clínico que hice fue enamorarme de ti.",
+    imagen: "mi_foto14.jpg"
+  },
+  {
+    mensaje: "❤️ Tú no solo cuidas cuerpos, también cuidas almas.",
+    imagen: "mi_foto15.jpg"
+  },
+  {
+    mensaje: "🕒 Sé que tienes poco tiempo… pero gracias por siempre tener tiempo para mí.",
+    imagen: "mi_foto16.jpg"
+  },
+  {
+    mensaje: "☕ Te espero con café, besos y abrazos, siempre.",
+    imagen: "mi_foto17.jpg"
+  },
+  {
+    mensaje: "🧣 Aunque estés cansada, para mí siempre estás radiante.",
+    imagen: "mi_foto18.jpg"
+  },
+  {
+    mensaje: "✨ Eres más que mi novia, eres mi orgullo.",
+    imagen: "mi_foto19.jpg"
+  },
+  {
+    mensaje: "💖 Gracias por ser mi doctora favorita y mi persona favorita a la vez.",
+    imagen: "mi_foto20.jpg"
+  }
+
+    ];
+
+    const campo = document.getElementById("campo");
+
+    for(let i = 0; i < 20; i++) {
+      const girasol = document.createElement("div");
+      girasol.classList.add("girasol");
+      girasol.style.animationDelay = (Math.random() * 2) + "s";
+      girasol.dataset.index = i % mensajes.length;
+
+      // Tallo y hojas
+      const tallo = document.createElement("div");
+      tallo.classList.add("tallo");
+
+      const hojaIzq = document.createElement("div");
+      hojaIzq.classList.add("hoja");
+
+      const hojaDer = document.createElement("div");
+      hojaDer.classList.add("hoja", "derecha");
+
+      // Flor con centro y pétalos
+      const flor = document.createElement("div");
+      flor.classList.add("flor");
+
+      const centro = document.createElement("div");
+      centro.classList.add("centro");
+      flor.appendChild(centro);
+
+      for(let j = 0; j < 12; j++) {
+        const petalo = document.createElement("div");
+        petalo.classList.add("petalo");
+        petalo.style.transform = `rotate(${j * 30}deg) translateX(-50%)`;
+        flor.appendChild(petalo);
+      }
+
+      // Agregar elementos al girasol
+      girasol.appendChild(tallo);
+      girasol.appendChild(hojaIzq);
+      girasol.appendChild(hojaDer);
+      girasol.appendChild(flor);
+
+      girasol.addEventListener("click", mostrarModal);
+
+      campo.appendChild(girasol);
+    }
+
+    function mostrarModal(e) {
+      const index = e.currentTarget.dataset.index;
+      const data = mensajes[index];
+      document.getElementById("modalImg").src = data.imagen;
+      document.getElementById("modalMsg").textContent = data.mensaje;
+      document.getElementById("modal").style.display = "flex";
+    }
+
+    function cerrarModal() {
+      document.getElementById("modal").style.display = "none";
+    }
+  </script>
+</body>
+</html>
